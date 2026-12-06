@@ -1,0 +1,116 @@
+/* Calcule bebidas — ferramenta voluntária, sem conta e sem envio de pedido. */
+#ferramentas-piaui { scroll-margin-top: 110px; }
+.dp-plan-card {
+    --dp-plan-navy: #142648;
+    --dp-plan-blue: #1346a2;
+    --dp-plan-cream: #fcf7ec;
+    --dp-plan-line: #ded8c9;
+    --dp-plan-rust: #8e3f28;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    margin-block: clamp(10px, 3vw, 28px);
+    overflow: hidden;
+    border: 1px solid var(--dp-plan-line);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--dp-plan-navy);
+    box-shadow: 0 18px 42px #14264815;
+}
+.dp-plan-card > div { min-width: 0; padding: clamp(18px, 3.5vw, 45px); }
+.dp-plan-editor { background: linear-gradient(145deg, #fffcf6, var(--dp-plan-cream)); }
+.dp-plan-kicker {
+    display: block;
+    margin: 0 0 10px;
+    color: var(--dp-plan-rust);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .115em;
+    text-transform: uppercase;
+}
+.dp-plan-card h2 {
+    max-width: 23ch;
+    margin: 0 0 12px;
+    color: var(--dp-plan-navy);
+    font-size: clamp(1.6rem, 3.8vw, 2.45rem);
+    line-height: 1.16;
+    letter-spacing: -.025em;
+    font-weight: 780;
+}
+.dp-plan-lead { max-width: 48ch; margin: 0 0 20px; color: #4d5669; font-size: .95rem; }
+.dp-plan-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.dp-plan-field { display: grid; min-width: 0; gap: 5px; font-size: .83rem; font-weight: 720; }
+.dp-plan-field input,
+.dp-plan-field select {
+    width: 100%;
+    min-height: 46px;
+    padding-inline: 9px;
+    border: 1px solid #c5c9d5;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--dp-plan-navy);
+    font-size: .94rem;
+}
+.dp-plan-calc, .dp-plan-add {
+    width: 100%;
+    min-height: 46px;
+    margin-block-start: 14px;
+    padding: 8px 12px;
+    font-size: .9rem;
+    font-weight: 800;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+}
+.dp-plan-calc { color: var(--dp-plan-navy); background: #f5d283; border-color: #e0ba68; }
+.dp-plan-add { color: #fff; background: var(--dp-plan-blue); }
+.dp-plan-calc:hover { background: #f9dfaa; }
+.dp-plan-add:hover:not(:disabled) { background: #0e347c; }
+.dp-plan-add:disabled { color: #414d62; background: #ebedf3; cursor: not-allowed; }
+.dp-plan-card :is(input,select,button):focus-visible { outline: 3px solid #c98226; outline-offset: 2px; }
+.dp-plan-result { margin: 0; background: #fff; }
+.dp-plan-output-head { border-bottom: 1px solid #e7e9ef; padding-bottom: 12px; }
+.dp-plan-target { color: #47516b; min-height: 36px; font-size: .93rem; }
+.dp-plan-target strong { color: var(--dp-plan-navy); font-size: clamp(1.35rem, 2.8vw, 2rem); }
+.dp-plan-items { display: grid; gap: 7px; padding: 0; margin: 11px 0 0; list-style: none; }
+.dp-plan-items li { display: flex; min-width: 0; justify-content: space-between; align-items: center; gap: 8px; font-size: .9rem; }
+.dp-plan-items li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.dp-plan-items li > span:last-child { flex: none; font-weight: 720; font-variant-numeric: tabular-nums; }
+.dp-plan-items small { display: block; color: #4d5669; }
+.dp-plan-total {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px 11px;
+    margin-block: 13px 0;
+    border-top: 1px solid #e7e9ef;
+    padding-top: 10px;
+    color: #47516b;
+    font-size: .88rem;
+}
+.dp-plan-total strong { color: var(--dp-plan-navy); font-size: 1.12rem; }
+.dp-plan-note { margin-block: 11px 0; color: #505b6f; font-size: .8rem; }
+.dp-plan-status:not(:empty) {
+    margin-block: 12px 0;
+    padding: 9px 11px;
+    border-left: 3px solid #a6502c;
+    border-radius: 5px;
+    background: #fff4e2;
+    color: #703821;
+    font-size: .85rem;
+}
+.dp-plan-status:empty { margin: 0; }
+@media (max-width: 760px) {
+    .dp-plan-card { grid-template-columns: minmax(0,1fr); border-radius: 14px; }
+    .dp-plan-result { border-top: 1px solid var(--dp-plan-line); }
+}
+@media (max-width: 380px) {
+    .dp-plan-card > div { padding-inline: 13px; }
+    .dp-plan-fields { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Os nomes longos de ocasião e mistura merecem o espaço todo no celular. */
+@media (max-width: 520px) {
+    .dp-plan-fields label:has(select),
+    .dp-plan-fields .dp-plan-field:has(select) {grid-column:1 / -1}
+}
+@media (max-width:760px){#ferramentas-piaui{scroll-margin-top:151px}}
